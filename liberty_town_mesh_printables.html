@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liberty Town Community Mesh — Printable Sign-Up Sheets (x4) &amp; Pocket Cards</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      background-color: #0E2B21;
+      color: #242823;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    .font-serif-lt {
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    }
+    .letter-page {
+      width: 100%;
+      max-width: 8.5in;
+      min-height: 10.6in;
+      background-color: #FAF6EC;
+      border: 1px solid #D9A53A;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      margin: 0 auto 28px auto;
+      padding: 0.45in 0.5in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .checkbox-box {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid #173D2D;
+      border-radius: 2px;
+      vertical-align: -2px;
+      margin-right: 4px;
+      background: #FFFFFF;
+    }
+    .pocket-card {
+      background-color: #F3EAD5;
+      border: 1.5px dashed #A86535;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 4.35in;
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0.35in;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print { display: none !important; }
+      #print-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .letter-page {
+        max-width: 100% !important;
+        min-height: 10in !important;
+        margin: 0 !important;
+        padding: 0.25in 0.3in !important;
+        border: none !important;
+        box-shadow: none !important;
+        background-color: #FAF6EC !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .letter-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Top Customizer & Print Bar (Hidden When Printing) -->
+  <header class="no-print sticky top-0 z-30 border-b border-[#D9A53A]/40 px-4 py-3" style="background:#0E2B21; color:#F3EAD5;">
+    <div class="max-w-5xl mx-auto space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <svg viewBox="0 0 48 48" class="w-8 h-8 shrink-0" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#173D2D" stroke="#D9A53A" stroke-width="2.2"/>
+            <text x="22" y="30" text-anchor="middle" fill="#F3EAD5" font-family="Georgia, serif" font-size="18" font-weight="700">LT</text>
+            <path d="M 31 35 Q 37 31 38 25 Q 33 27 30 32 Z" fill="#D9A53A"/>
+          </svg>
+          <div>
+            <div class="font-serif-lt text-sm sm:text-base font-bold text-[#F3EAD5]">Liberty Town Community Mesh &mdash; Printable Pack</div>
+            <div id="status-subtitle" class="text-xs text-[#E6D8B8]">4 Sign-Up Sheets (56 spots) + 1 Pocket Cards Sheet (4-up) &bull; 5 pages total</div>
+          </div>
+        </div>
+        <button id="btn-print" type="button"
+          class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#D9A53A] text-[#0E2B21] hover:bg-[#e7b952] transition cursor-pointer">
+          Print / Save All Pages as PDF
+        </button>
+      </div>
+
+      <!-- Sheet Quantity & Page Options -->
+      <div class="flex flex-wrap items-center gap-4 pt-2 border-t border-[#D9A53A]/20 text-xs">
+        <label class="flex items-center gap-2">
+          <span class="text-[#E6D8B8] font-semibold">Sign-Up Sheets:</span>
+          <select id="in-sheet-count"
+            class="px-2.5 py-1 rounded bg-[#173D2D] text-[#F3EAD5] border border-[#D9A53A]/40 focus:outline-none focus:border-[#D9A53A] cursor-pointer">
+            <option value="1">1 sheet (14 lines)</option>
+            <option value="2">2 sheets (28 lines)</option>
+            <option value="3">3 sheets (42 lines)</option>
+            <option value="4" selected>4 sheets (56 lines)</option>
+            <option value="5">5 sheets (70 lines)</option>
+            <option value="6">6 sheets (84 lines)</option>
+            <option value="8">8 sheets (112 lines)</option>
+          </select>
+        </label>
+
+        <label class="flex items-center gap-1.5 cursor-pointer select-none">
+          <input id="in-continuous" type="checkbox" checked class="accent-[#D9A53A] cursor-pointer" />
+          <span class="text-[#E6D8B8]">Continuous numbering (1–56)</span>
+        </label>
+
+        <label class="flex items-center gap-1.5 cursor-pointer select-none">
+          <input id="in-include-cards" type="checkbox" checked class="accent-[#D9A53A] cursor-pointer" />
+          <span class="text-[#E6D8B8]">Include 4-Up Pocket Cards page</span>
+        </label>
+      </div>
+
+      <!-- Optional Live Pre-Fill Fields -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-[#D9A53A]/15 text-xs">
+        <label class="flex flex-col gap-1">
+          <span class="text-[#E6D8B8]">Gathering Date (optional)</span>
+          <input id="in-date" type="text" placeholder="e.g. January 18, 2027"
+            class="px-2.5 py-1.5 rounded bg-[#173D2D] text-[#F3EAD5] border border-[#D9A53A]/35 placeholder-[#E6D8B8]/45 focus:outline-none focus:border-[#D9A53A]" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[#E6D8B8]">Private Room Name (for cards)</span>
+          <input id="in-room" type="text" placeholder="Leave blank to handwrite"
+            class="px-2.5 py-1.5 rounded bg-[#173D2D] text-[#F3EAD5] border border-[#D9A53A]/35 placeholder-[#E6D8B8]/45 focus:outline-none focus:border-[#D9A53A]" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[#E6D8B8]">Weekly Check-In Time</span>
+          <input id="in-checkin" type="text" value="Sundays at 7:00 PM"
+            class="px-2.5 py-1.5 rounded bg-[#173D2D] text-[#F3EAD5] border border-[#D9A53A]/35 focus:outline-none focus:border-[#D9A53A]" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[#E6D8B8]">Pathfinder Help Contact</span>
+          <input id="in-contact" type="text" placeholder="Name or LibertyTown.US handle"
+            class="px-2.5 py-1.5 rounded bg-[#173D2D] text-[#F3EAD5] border border-[#D9A53A]/35 placeholder-[#E6D8B8]/45 focus:outline-none focus:border-[#D9A53A]" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Rendered Printable Pages -->
+  <div id="print-wrapper" class="px-3 sm:px-6 py-6"></div>
+
+  <script>
+    (function () {
+      const ROWS_PER_SHEET = 14;
+      const wrapper = document.getElementById('print-wrapper');
+      const statusSubtitle = document.getElementById('status-subtitle');
+
+      const inSheetCount = document.getElementById('in-sheet-count');
+      const inContinuous = document.getElementById('in-continuous');
+      const inIncludeCards = document.getElementById('in-include-cards');
+      const inDate = document.getElementById('in-date');
+      const inRoom = document.getElementById('in-room');
+      const inCheckin = document.getElementById('in-checkin');
+      const inContact = document.getElementById('in-contact');
+
+      function ltEmblemSVG(sizeClass) {
+        return `
+          <svg viewBox="0 0 48 48" class="${sizeClass} shrink-0" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#173D2D" stroke="#D9A53A" stroke-width="2.4"/>
+            <text x="22" y="30" text-anchor="middle" fill="#F3EAD5" font-family="Georgia, serif" font-size="18" font-weight="700">LT</text>
+            <path d="M 31 35 Q 37 31 38 25 Q 33 27 30 32 Z" fill="#D9A53A"/>
+          </svg>
+        `;
+      }
+
+      function escapeHTML(str) {
+        return str.replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function buildSignUpSheet(sheetIdx, totalSheets, continuous, dateVal) {
+        const startNum = continuous ? sheetIdx * ROWS_PER_SHEET + 1 : 1;
+        let rowsHTML = '';
+        for (let i = 0; i < ROWS_PER_SHEET; i++) {
+          const rowNum = startNum + i;
+          const bg = (i + 1) % 2 === 0 ? '#F3EAD5' : '#FFFFFF';
+          rowsHTML += `
+            <tr style="height:38px; background:${bg};">
+              <td class="px-2 font-mono text-[#5C4033]">${rowNum}</td>
+              <td class="px-2 border-l border-[#173D2D]/15"></td>
+              <td class="px-2 border-l border-[#173D2D]/15"></td>
+              <td class="px-2 border-l border-[#173D2D]/15 whitespace-nowrap text-[#173D2D]">
+                <span class="mr-2"><span class="checkbox-box"></span>PF</span>
+                <span class="mr-2"><span class="checkbox-box"></span>HG</span>
+                <span class="mr-2"><span class="checkbox-box"></span>BT</span>
+                <span><span class="checkbox-box"></span>HAM</span>
+              </td>
+              <td class="px-2 border-l border-[#173D2D]/15"></td>
+            </tr>
+          `;
+        }
+
+        const sheetBadge = totalSheets > 1
+          ? `Clipboard Sheet ${sheetIdx + 1} of ${totalSheets}`
+          : `Sign-Up Sheet`;
+
+        return `
+          <section class="letter-page rounded-xl">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-4 pb-3 border-b-2 border-[#173D2D]">
+                <div class="flex items-center gap-3">
+                  ${ltEmblemSVG('w-11 h-11')}
+                  <div>
+                    <div class="text-xs uppercase tracking-[0.18em] font-bold text-[#A86535]">Liberty Town &bull; Community Mesh Project</div>
+                    <h1 class="font-serif-lt text-2xl font-bold text-[#173D2D] leading-tight">Project Interest &amp; Town Coverage Sign-Up</h1>
+                  </div>
+                </div>
+                <div class="text-right text-xs text-[#5C4033] shrink-0">
+                  <div class="font-bold text-[#173D2D]">${sheetBadge}</div>
+                  <div class="mt-0.5">Date: <span class="font-normal">${escapeHTML(dateVal)}</span></div>
+                </div>
+              </div>
+
+              <div class="rounded-lg px-4 py-2.5 text-xs leading-relaxed" style="background:#F3EAD5; border:1px solid rgba(168,101,53,0.35);">
+                <strong class="text-[#173D2D]">No money needed today &mdash; you don&rsquo;t have to do everything to be part of it.</strong>
+                Share your name and general town so our Pathfinders can test real off-grid texting coverage where our neighbors actually live (Snohomish, Monroe, Everett, Sultan, Des Moines, Bellingham &amp; nearby).
+              </div>
+
+              <div class="grid grid-cols-4 gap-2 text-xs">
+                <div class="rounded-md px-2.5 py-1.5" style="background:#E6D8B8;">
+                  <div class="font-bold text-[#173D2D]">PF = Pathfinder</div>
+                  <div class="text-[#5C4033]">Help test &amp; pre-set cards</div>
+                </div>
+                <div class="rounded-md px-2.5 py-1.5" style="background:#E6D8B8;">
+                  <div class="font-bold text-[#173D2D]">HG = High-Ground</div>
+                  <div class="text-[#5C4033]">Hill, ridge, or attic spot</div>
+                </div>
+                <div class="rounded-md px-2.5 py-1.5" style="background:#E6D8B8;">
+                  <div class="font-bold text-[#173D2D]">BT = Beta Tester</div>
+                  <div class="text-[#5C4033]">Try a card &amp; text Sunday</div>
+                </div>
+                <div class="rounded-md px-2.5 py-1.5" style="background:#E6D8B8;">
+                  <div class="font-bold text-[#173D2D]">HAM = Licensed</div>
+                  <div class="text-[#5C4033]">Optional long-range backup</div>
+                </div>
+              </div>
+
+              <table class="w-full border-collapse text-xs mt-1">
+                <thead>
+                  <tr style="background:#173D2D; color:#F3EAD5;">
+                    <th class="py-2 px-2 text-left font-semibold w-8">#</th>
+                    <th class="py-2 px-2 text-left font-semibold w-40">Name</th>
+                    <th class="py-2 px-2 text-left font-semibold w-36">Town / General Area</th>
+                    <th class="py-2 px-2 text-left font-semibold w-44">How I&rsquo;d Like to Join (Check Any)</th>
+                    <th class="py-2 px-2 text-left font-semibold">LibertyTown.US Handle / Contact</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#173D2D]/20">
+                  ${rowsHTML}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pt-3 mt-3 border-t border-[#A86535]/40 flex items-center justify-between text-xs text-[#5C4033]">
+              <span class="font-serif-lt italic">&ldquo;Rooted in reality. Oriented toward possibility. Built through participation.&rdquo;</span>
+              <span class="font-semibold text-[#173D2D]">LibertyTown.US &bull; Sheet ${sheetIdx + 1}/${totalSheets}</span>
+            </div>
+          </section>
+        `;
+      }
+
+      function buildPocketCardsSheet(pageNum, totalPages, roomVal, checkinVal, contactVal) {
+        const singleCard = `
+          <article class="pocket-card">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between pb-2 border-b border-[#173D2D]/20">
+                <div class="flex items-center gap-2">
+                  ${ltEmblemSVG('w-8 h-8')}
+                  <div>
+                    <div class="font-serif-lt text-sm font-bold text-[#173D2D] leading-tight">Liberty Town Mesh</div>
+                    <div class="text-xs text-[#A86535] font-semibold">Off-Grid Quick-Start Card</div>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#173D2D] text-[#D9A53A]">3 Steps</span>
+              </div>
+
+              <div class="space-y-2 text-xs text-[#242823] leading-snug">
+                <div class="flex gap-2">
+                  <span class="w-5 h-5 rounded-full bg-[#173D2D] text-[#D9A53A] flex items-center justify-center font-serif-lt font-bold shrink-0">1</span>
+                  <div><strong class="text-[#173D2D]">Power On Your Card:</strong> Press the single button until it chirps/blinks. Keep a USB power bank handy.</div>
+                </div>
+                <div class="flex gap-2">
+                  <span class="w-5 h-5 rounded-full bg-[#173D2D] text-[#D9A53A] flex items-center justify-center font-serif-lt font-bold shrink-0">2</span>
+                  <div><strong class="text-[#173D2D]">Open the Mesh App:</strong> Connects to your card over Bluetooth. Works with zero cell bars (even Airplane Mode + Bluetooth ON).</div>
+                </div>
+                <div class="flex gap-2">
+                  <span class="w-5 h-5 rounded-full bg-[#D9A53A] text-[#0E2B21] flex items-center justify-center font-serif-lt font-bold shrink-0">3</span>
+                  <div><strong class="text-[#173D2D]">Text Our Private Room:</strong> Message like normal! Example: <em>&ldquo;Pat in Snohomish &mdash; all good, power out.&rdquo;</em></div>
+                </div>
+              </div>
+
+              <div class="rounded-lg p-2.5 text-xs space-y-1" style="background:#FAF6EC; border:1px solid rgba(23,61,45,0.15);">
+                <div class="font-bold text-[#173D2D]">3 Simple Habits:</div>
+                <div>&bull; <strong>Check-In:</strong> ${escapeHTML(checkinVal)} (5-sec &ldquo;OK + town&rdquo;)</div>
+                <div>&bull; <strong>Better Signal:</strong> Step near an upstairs window or porch if indoors.</div>
+                <div>&bull; <strong>Privacy:</strong> Leave public GPS OFF; share details only in our private room.</div>
+              </div>
+            </div>
+
+            <div class="pt-2 mt-2 border-t border-[#173D2D]/20 text-xs space-y-1 text-[#242823]">
+              <div><strong class="text-[#173D2D]">Private Room:</strong> <span class="font-mono">${escapeHTML(roomVal)}</span></div>
+              <div><strong class="text-[#173D2D]">Pathfinder Help:</strong> ${escapeHTML(contactVal)}</div>
+              <div class="flex justify-between items-center pt-1 text-[#5C4033] font-serif-lt italic">
+                <span>LibertyTown.US</span>
+                <span>You&rsquo;re home.</span>
+              </div>
+            </div>
+          </article>
+        `;
+
+        return `
+          <section class="letter-page rounded-xl">
+            <div class="space-y-3 flex-1 flex flex-col">
+              <div class="flex items-center justify-between pb-2 border-b border-[#173D2D]/25">
+                <div>
+                  <div class="font-serif-lt text-base font-bold text-[#173D2D]">Beta Tester Quick-Start Pocket Cards (4-Up Print &amp; Laminate Sheet)</div>
+                  <div class="text-xs text-[#5C4033]">Cut along the dashed copper borders &bull; Laminate and tuck one card with each pre-configured T1000-E pocket node.</div>
+                </div>
+                <span class="text-xs font-mono text-[#A86535]">Page ${pageNum} of ${totalPages}</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1 items-stretch">
+                ${singleCard}${singleCard}${singleCard}${singleCard}
+              </div>
+            </div>
+
+            <div class="pt-2.5 mt-3 border-t border-[#A86535]/35 flex items-center justify-between text-xs text-[#5C4033]">
+              <span>Tip: Print on 65–110 lb cream cardstock or regular paper inside 5-mil laminating pouches.</span>
+              <span class="font-serif-lt font-bold text-[#173D2D]">LibertyTown.US</span>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAll() {
+        const count = parseInt(inSheetCount.value, 10) || 4;
+        const continuous = inContinuous.checked;
+        const includeCards = inIncludeCards.checked;
+
+        const dateVal = inDate.value.trim() || '________________';
+        const roomVal = inRoom.value.trim() || '_______________________';
+        const checkinVal = inCheckin.value.trim() || 'Sundays at 7:00 PM';
+        const contactVal = inContact.value.trim() || '_____________________';
+
+        const totalPages = count + (includeCards ? 1 : 0);
+        const totalSpots = count * ROWS_PER_SHEET;
+
+        statusSubtitle.textContent = `${count} Sign-Up Sheet${count > 1 ? 's' : ''} (${totalSpots} spots)${includeCards ? ' + 1 Pocket Cards Sheet (4-up)' : ''} • ${totalPages} page${totalPages > 1 ? 's' : ''} total`;
+
+        let html = '';
+        for (let s = 0; s < count; s++) {
+          html += buildSignUpSheet(s, count, continuous, dateVal);
+        }
+        if (includeCards) {
+          html += buildPocketCardsSheet(totalPages, totalPages, roomVal, checkinVal, contactVal);
+        }
+        wrapper.innerHTML = html;
+      }
+
+      [inSheetCount, inContinuous, inIncludeCards, inDate, inRoom, inCheckin, inContact].forEach(el => {
+        el.addEventListener('input', renderAll);
+        el.addEventListener('change', renderAll);
+      });
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
